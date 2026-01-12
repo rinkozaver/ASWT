@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Логический Симулятор</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <div class="sidebar">
+            <h2>Инструменты</h2>
+            <div class="component-btn" onclick="createBlock('INPUT')">Вход (INPUT)</div>
+            <div class="component-btn" onclick="createBlock('OUTPUT')">Выход (OUTPUT)</div>
+            <div class="component-btn" onclick="createBlock('AND')">И (AND)</div>
+            <div class="component-btn" onclick="createBlock('OR')">ИЛИ (OR)</div>
+            <div class="component-btn" onclick="createBlock('NOT')">НЕ (NOT)</div>
+
+            <div class="limits-info">
+                <p>Входы: <span id="input-count">0</span> / 4</p>
+                <p>Выходы: <span id="output-count">0</span> / 3</p>
+            </div>
+
+            <div class="truth-table-container">
+                <h3>Таблица Истинности</h3>
+                <table id="truth-table">
+                    <thead>
+                        </thead>
+                    <tbody>
+                        </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="workspace" id="workspace">
+            <svg id="connections-layer"></svg>
+            
+            <div class="trash-can" id="trash-can">🗑️ Удалить</div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

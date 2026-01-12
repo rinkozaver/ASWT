@@ -1,0 +1,204 @@
+:root {
+    --bg-color: #f0f2f5;
+    --sidebar-bg: #ffffff;
+    --block-bg: #333;
+    --trash-bg: #ffcccc;
+    --trash-active: #ff4d4d;
+    --port-color: #888;
+    --port-hover: #fff;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+}
+
+.app-container {
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar */
+.sidebar {
+    width: 280px;
+    background: var(--sidebar-bg);
+    border-right: 1px solid #ccc;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+    overflow-y: auto;
+}
+
+.component-btn {
+    padding: 10px;
+    margin-bottom: 10px;
+    background: #e0e0e0;
+    cursor: pointer;
+    border-radius: 4px;
+    text-align: center;
+    transition: background 0.2s;
+    font-weight: bold;
+}
+
+.component-btn:hover {
+    background: #d0d0d0;
+}
+
+.limits-info {
+    margin: 20px 0;
+    padding: 10px;
+    background: #f9f9f9;
+    border: 1px solid #eee;
+    font-size: 0.9em;
+}
+
+/* Truth Table */
+.truth-table-container {
+    margin-top: auto;
+    font-size: 0.85em;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 4px;
+    text-align: center;
+}
+
+th {
+    background-color: #f2f2f2;
+}
+
+/* Workspace */
+.workspace {
+    flex-grow: 1;
+    background-color: var(--bg-color);
+    position: relative;
+    overflow: hidden;
+    /* Grid pattern */
+    background-image: radial-gradient(#ccc 1px, transparent 1px);
+    background-size: 20px 20px;
+}
+
+#connections-layer {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none; /* Allows clicks to pass through to workspace */
+}
+
+/* SVG Lines */
+path.connection-line {
+    fill: none;
+    stroke: #555;
+    stroke-width: 3;
+    pointer-events: stroke; /* Interact only with the line */
+    cursor: pointer;
+    transition: stroke 0.2s;
+}
+
+path.connection-line:hover {
+    stroke: #ff0000; /* Red on hover */
+}
+
+/* Logic Blocks */
+/* --- Обновленные стили для Блоков и Портов --- */
+
+.block {
+    position: absolute;
+    background: var(--block-bg);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px; /* Чуть больше скругление */
+    cursor: grab;
+    user-select: none;
+    min-width: 60px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.4);
+    z-index: 10; /* Блоки высоко */
+    /* Важно: overflow должен быть visible, чтобы порты торчали наружу */
+    overflow: visible; 
+    border: 2px solid #444; /* Граница самого блока */
+}
+
+/* Стилизация самих "розеток" */
+.port {
+    width: 16px;  /* Увеличили размер */
+    height: 16px; /* Увеличили размер */
+    background: #FFD700; /* Ярко-желтый цвет (Золотой) */
+    border: 2px solid #fff; /* Белая обводка для контраста */
+    border-radius: 50%;
+    position: absolute;
+    cursor: crosshair; /* Курсор-крестик при наведении */
+    z-index: 20; /* Порты выше блоков */
+    transition: transform 0.2s, background 0.2s;
+    box-shadow: 0 0 5px rgba(0,0,0,0.5); /* Тень чтобы выделяться */
+}
+
+/* Эффект наведения на розетку */
+.port:hover {
+    background: #ff0000; /* Красный при наведении - "готово к соединению" */
+    transform: scale(1.4); /* Сильное увеличение */
+}
+
+/* --- Позиционирование розеток (торчат наружу) --- */
+
+/* Выход (справа) - сдвигаем на -10px, чтобы торчал */
+.port.output-port { 
+    right: -10px; 
+    top: 50%; 
+    transform: translateY(-50%); 
+}
+
+/* Вход (слева) - сдвигаем на -10px */
+.port.input-port { 
+    left: -10px; 
+}
+
+/* Одиночный вход (NOT, OUTPUT) - по центру слева */
+.port.single { 
+    top: 50%; 
+    transform: translateY(-50%); 
+}
+
+/* Двойные входы (AND, OR) */
+.port.top { 
+    top: 20%; /* Чуть выше */
+}
+.port.bottom { 
+    top: 80%; /* Чуть ниже */
+}
+
+/* Trash Can */
+.trash-can {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: var(--trash-bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2em;
+    color: #cc0000;
+    transition: background 0.3s;
+    z-index: 1;
+    opacity: 0.8;
+}
+
+.trash-can.drag-over {
+    background: var(--trash-active);
+    color: white;
+    font-weight: bold;
+}
